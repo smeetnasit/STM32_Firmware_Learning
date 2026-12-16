@@ -21,7 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "gpio_driver.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -87,7 +87,7 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-
+  GPIO_Driver_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -95,9 +95,21 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-	  HAL_GPIO_TogglePin(LED_TEST_GPIO_Port, LED_TEST_Pin);
+	  GPIO_PinState button_state;
 
-	     HAL_Delay(500);
+	      button_state = HAL_GPIO_ReadPin(BUTTON_TEST_GPIO_Port,
+	                                      BUTTON_TEST_Pin);
+
+	      if (button_state == GPIO_PIN_SET)
+	      {
+	          GPIO_Driver_Set();
+	      }
+	      else
+	      {
+	          GPIO_Driver_Reset();
+	      }
+
+	      HAL_Delay(50);
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
@@ -165,6 +177,12 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(LED_TEST_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : BUTTON_TEST_Pin */
+  GPIO_InitStruct.Pin = BUTTON_TEST_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  HAL_GPIO_Init(BUTTON_TEST_GPIO_Port, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
