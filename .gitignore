@@ -1,0 +1,24 @@
+﻿# Build output
+Debug/
+Release/
+
+# IDE temporary files
+.metadata/
+.settings/language.settings.xml
+
+# Object and binary files
+*.o
+*.obj
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+
+# Debug and temporary files
+*.tmp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
