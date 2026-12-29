@@ -15,14 +15,14 @@ int main(void)
     
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, GPIO_PIN_RESET);
 
+static GPIO_PinState lastButtonState = GPIO_PIN_RESET;
+static GPIO_PinState stableButtonState = GPIO_PIN_RESET;
+static GPIO_PinState currentButtonState;
 
-GPIO_PinState lastButtonState = GPIO_PIN_RESET;
-GPIO_PinState stableButtonState = GPIO_PIN_RESET;
-GPIO_PinState currentButtonState;
+static uint32_t lastDebounceTime = 0U;
+static const uint32_t debounceDelay = 50U;
 
-uint32_t lastDebounceTime = 0;
-uint32_t debounceDelay = 50;
-   
+
 
    while (1)
 {

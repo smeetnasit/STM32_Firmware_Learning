@@ -54,7 +54,12 @@ static void MX_GPIO_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+static GPIO_PinState lastButtonState = GPIO_PIN_RESET;
+static GPIO_PinState stableButtonState = GPIO_PIN_RESET;
+static GPIO_PinState currentButtonState;
 
+static uint32_t lastDebounceTime = 0U;
+static const uint32_t debounceDelay = 50U;
 /* USER CODE END 0 */
 
 /**
@@ -95,7 +100,28 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
+	  currentButtonState = HAL_GPIO_ReadPin(BUTTON_TEST_GPIO_Port,
+	  	                                            BUTTON_TEST_Pin);
 
+	  	      if (currentButtonState != lastButtonState)
+	  	      {
+	  	          lastDebounceTime = HAL_GetTick();
+	  	          lastButtonState = currentButtonState;
+	  	      }
+
+	  	      if ((HAL_GetTick() - lastDebounceTime) >= debounceDelay)
+	  	      {
+	  	          if (currentButtonState != stableButtonState)
+	  	          {
+	  	              stableButtonState = currentButtonState;
+
+	  	              if (stableButtonState == GPIO_PIN_SET)
+	  	              {
+	  	                  HAL_GPIO_TogglePin(LED_TEST_GPIO_Port,
+	  	                                     LED_TEST_Pin);
+	  	              }
+	  	          }
+	  	      }
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
