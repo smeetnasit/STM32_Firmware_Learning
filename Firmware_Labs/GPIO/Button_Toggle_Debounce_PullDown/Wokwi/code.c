@@ -12,20 +12,21 @@ int main(void)
 
     SystemClock_Config();
     GPIO_Init();
-
+    
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, GPIO_PIN_RESET);
 
-GPIO_PinState lastButtonState = GPIO_PIN_SET;
-GPIO_PinState stableButtonState = GPIO_PIN_SET;
+
+GPIO_PinState lastButtonState = GPIO_PIN_RESET;
+GPIO_PinState stableButtonState = GPIO_PIN_RESET;
 GPIO_PinState currentButtonState;
 
 uint32_t lastDebounceTime = 0;
 uint32_t debounceDelay = 50;
-
+   
 
    while (1)
 {
-
+    
 	  currentButtonState = HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_1);
     if (currentButtonState != lastButtonState)
 	      {
@@ -39,13 +40,13 @@ uint32_t debounceDelay = 50;
 	          {
 	              stableButtonState = currentButtonState;
 
-	              if (stableButtonState == GPIO_PIN_RESET)
+	              if (stableButtonState == GPIO_PIN_SET)
 	              {
 	                  HAL_GPIO_TogglePin(GPIOA,GPIO_PIN_0);
 	              }
 	          }
-	      }
-
+	      }    
+ 
 }
 }
 
@@ -64,10 +65,10 @@ static void GPIO_Init(void)
 
     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-    /* Configure PA1 as input with pull-up */
+    /* Configure PA1 as input with pull-down */
 GPIO_InitStruct.Pin = GPIO_PIN_1;
 GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-GPIO_InitStruct.Pull = GPIO_PULLUP;
+GPIO_InitStruct.Pull = GPIO_PULLDOWN;
 GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
 
 HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
