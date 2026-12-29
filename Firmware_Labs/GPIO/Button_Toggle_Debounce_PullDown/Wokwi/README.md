@@ -96,7 +96,7 @@ Main variables:
 
 The project can be tested using the Wokwi online simulator.
 
-Simulation link: Open Button Toggle Debounce – Pull-Down Configuration
+Simulation link: https://wokwi.com/projects/484782019397997569
 ## Conclusion
 
 This exercise demonstrates reliable pushbutton input handling using an internal pull-down resistor and non-blocking software debouncing. It complements the pull-up configuration exercise and helps illustrate the difference between active-HIGH and active-LOW input logic.
