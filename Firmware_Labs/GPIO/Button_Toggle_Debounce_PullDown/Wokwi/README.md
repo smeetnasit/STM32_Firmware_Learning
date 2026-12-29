@@ -94,11 +94,9 @@ Main variables:
 - Simulation: Wokwi
 ## Online Wokwi Simulation
 
-You can open and run the project simulation using the link below:
+The project can be tested using the Wokwi online simulator.
 
-[Open Project in Wokwi](https://wokwi.com/projects/484782019397997569)
-
-The simulation allows you to test the GPIO configuration and button-controlled LED behaviour without physical STM32 hardware.
+Simulation link: Open Button Toggle Debounce – Pull-Down Configuration
 ## Conclusion
 
 This exercise demonstrates reliable pushbutton input handling using an internal pull-down resistor and non-blocking software debouncing. It complements the pull-up configuration exercise and helps illustrate the difference between active-HIGH and active-LOW input logic.
