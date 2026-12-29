@@ -92,7 +92,13 @@ Main variables:
 - Microcontroller: STM32C031C6
 - Build result: 0 errors, 0 warnings
 - Simulation: Wokwi
+## Online Wokwi Simulation
 
+You can open and run the project simulation using the link below:
+
+[Open Project in Wokwi](https://wokwi.com/projects/484782019397997569)
+
+The simulation allows you to test the GPIO configuration and button-controlled LED behaviour without physical STM32 hardware.
 ## Conclusion
 
 This exercise demonstrates reliable pushbutton input handling using an internal pull-down resistor and non-blocking software debouncing. It complements the pull-up configuration exercise and helps illustrate the difference between active-HIGH and active-LOW input logic.
