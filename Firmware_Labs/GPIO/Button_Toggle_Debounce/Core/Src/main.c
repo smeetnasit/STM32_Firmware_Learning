@@ -59,6 +59,8 @@ GPIO_PinState stableButtonState = GPIO_PIN_SET;
 
 uint32_t lastDebounceTime = 0;
 uint32_t debounceDelay = 50;
+
+GPIO_PinState currentButtonState;
 /* USER CODE END 0 */
 
 /**
@@ -99,7 +101,7 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-	  GPIO_PinState currentButtonState;
+
 	  currentButtonState = HAL_GPIO_ReadPin(BUTTON_TEST_GPIO_Port,
 	                                            BUTTON_TEST_Pin);
 
