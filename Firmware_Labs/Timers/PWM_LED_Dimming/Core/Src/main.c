@@ -101,54 +101,49 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+
   while (1)
   {
-    /* USER CODE END WHILE */
-	  GPIO_PinState buttonState;
+      GPIO_PinState buttonState;
+      buttonState = HAL_GPIO_ReadPin(BUTTON_TEST_GPIO_Port, BUTTON_TEST_Pin);
 
-	  buttonState = HAL_GPIO_ReadPin(BUTTON_TEST_GPIO_Port, BUTTON_TEST_Pin);
+      if (buttonState == GPIO_PIN_RESET)
+      {
+          if ((HAL_GetTick() - lastUpdateTime) >= updateInterval)
+          {
+              lastUpdateTime = HAL_GetTick();
 
-	  if (buttonState == GPIO_PIN_RESET)
-	  {
-		  if ((HAL_GetTick() - lastUpdateTime) >= updateInterval)
-		  {
-			  lastUpdateTime = HAL_GetTick();
+              if (direction == 1)
+              {
+                  brightness += 5;
 
-			  if (direction == 1)
-			  {
-			      brightness += 5;
+                  if (brightness >= 100)
+                  {
+                      brightness = 100;
+                      direction = -1;
+                  }
+              }
+              else if (direction == -1)
+              {
+                  brightness -= 5;
 
-			      if (brightness >= 100)
-			      {
-			          brightness = 100;
-			          direction = -1;
-			      }
-			  }
-			  else if (direction == -1)
-			  {
-			      brightness -= 5;
+                  if (brightness == 0U)
+                  {
+                      brightness = 0;
+                      direction = 1;
+                  }
+              }
 
-			      if (brightness <= 0)
-			      {
-			          brightness = 0;
-			          direction = 1;
-			      }
-			  }
-
-			   pulse = brightness * 200;
-
-			  __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, pulse);
-
-		  }
-		  else
-		  {
-		      lastUpdateTime = HAL_GetTick();
-		  }
-
-	  }
-    /* USER CODE BEGIN 3 */
+              pulse = brightness * 200;
+              __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, pulse);
+          }
+      }
+      else
+      {
+          /* Reset timer only when button is released */
+          lastUpdateTime = HAL_GetTick();
+      }
   }
-  /* USER CODE END 3 */
 }
 
 /**
