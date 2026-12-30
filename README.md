@@ -62,14 +62,10 @@ STM32_Firmware_Learning/
 │   └── Timers/
 │       └── PWM_LED_Dimming/
 ├── BSP/
-├── Common/
-├── Middleware/
-├── Tests/
-└── Documentation/
+└── README.md
 ```
 
 Each lab is maintained as an independent STM32CubeIDE project.
-
 ## Testing
 
 Projects are built in STM32CubeIDE and tested using Wokwi where applicable.
