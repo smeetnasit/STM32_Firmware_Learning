@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "author": "STM32 Firmware Learning",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": -219.97,
+      "left": -269.78,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 25.2,
+      "left": 147.8,
+      "attrs": { "color": "limegreen" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -131,
+      "left": 200.75,
+      "rotate": 270,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -435.4,
+      "left": -336,
+      "attrs": {
+        "color": "green",
+        "xray": "1"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "r1:2",
+      "led1:A",
+      "green",
+      [ "h28.8", "v-68.4" ]
+    ],
+    [
+      "led1:C",
+      "nucleo:GND.9",
+      "red",
+      []
+    ],
+    [
+      "$serialMonitor:TX",
+      "nucleo:PA3",
+      "",
+      []
+    ],
+    [
+      "$serialMonitor:RX",
+      "nucleo:PA2",
+      "",
+      []
+    ],
+    [
+      "nucleo:PA1",
+      "btn1:1.r",
+      "blue",
+      [ "h-96", "v-403.2", "h249.4" ]
+    ],
+    [
+      "btn1:2.r",
+      "nucleo:GND.9",
+      "green",
+      [ "h9.8", "v230.6" ]
+    ],
+    [
+      "nucleo:D12",
+      "r1:1",
+      "green",
+      [ "h0" ]
+    ]
+  ],
+  "dependencies": {}
+}
